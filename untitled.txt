@@ -1,0 +1,60 @@
+Open Telegram and search for "BotFather" (choose the verified bot with the blue checkmark).
+Send the /newbot command. BotFather will ask you for a name and a unique username. The username must end with _bot (e.g., MyEarningTest_bot).
+After successfully creating the bot, BotFather will give you an API token. This token is very important; save it in a secure place.
+Now, send the /mybots command, select your bot, and go to "Bot Settings" > "Menu Button" > "Configure Menu Button".
+You will be asked to provide a URL and a name. For now, use a placeholder URL like https://google.com and a name like "Start Earning". We will change this URL later.
+Step 2: Edit the Code File
+Now it's time to edit the provided HTML file. Open the file with any text editor (like Notepad++, VS Code, or Sublime Text).
+
+You'll need to change a few key things inside the <script> tag near the bottom of the file.
+
+const ADMIN_ID = 6357701459; // IMPORTANT: Replace with your Admin Telegram ID
+
+
+Replace 6357701459 with your own Telegram User ID. You can use the @userinfobot on Telegram to find your ID.
+
+Set Your Bot's Username and Web App Name:
+Locate the BOT_USERNAME and WEBAPP_NAME variables
+const BOT_USERNAME = 'YourBotUsername'; // IMPORTANT: Replace with your bot's username
+const WEBAPP_NAME = 'YourWebAppName'; // IMPORTANT: Replace with your webapp name
+
+
+In YourBotUsername, enter the username of the bot you created with BotFather (e.g., MyEarningTest_bot). In YourWebAppName, enter the name you want to use for your web app (this will be used to generate referral links).
+
+Add Your Ad Network's Code:
+This template uses specific code to display ads. You can replace it with the code from any ad network of your choice.
+Replace the SDK Script: Near the top of the file, under the comment <!-- 1. Monetage SDK Script -->, replace the script wi
+th the SDK script provided by your ad network.
+
+
+Modify the Ad Function: In the code, there is a function called requestAd.
+
+Generated javascript
+
+ requestAd(type = 'rewarded') {
+    // ...
+    show_9459352(type === 'popup' ? 'pop' : undefined)
+        .then(handleAdSuccess)
+        .catch(handleAdError);
+}
+You need to replace the show_9459352(...) function call with the function provided by your ad network for showing rewarded or pop-up ads.
+
+Step 3: Host the File Online
+Your edited HTML file now needs to be hosted online so it can be accessed via a public URL. Some easy hosting platforms for beginners are:
+
+GitHub Pages: If you have a GitHub account, you can host your file for free.
+Netlify: Another popular and user-friendly free hosting service.
+Vercel: Also offers free hosting for static sites.
+After hosting the file, you will get a URL (e.g., https://yourname.github.io/earning-bot/).
+
+Step 4: Update the Bot Menu Button
+For the final step, you need to go back to BotFather and update your bot's menu button.
+
+Go to BotFather and use the /setmenubutton command again.
+Select your bot.
+When prompted for the URL, paste the hosting URL you obtained in Step 3.
+Provide a name for the button (e.g., Launch App).
+That's it! Your bot is now ready. Open your bot in Telegram, click the menu button, and check if your web app is working correctly.
+
+Html Script 
+
